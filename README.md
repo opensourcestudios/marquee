@@ -11,7 +11,7 @@ Marquee runs on your computer, in your browser. There is no account, no subscrip
 - **A walkable store** stocked with your collection: film aisles, an arcade with original mini games, a games wing, comics and magazine racks, a record shop, and a hallway of screening rooms: 1980s, 1990s and 2000s bedrooms, a den, a drive-in, a big dome and a planetarium.
 - **Game booths** that run your own NES, SNES, Genesis, PlayStation, Nintendo 64 and Game Boy files.
 
-Have a look at the [showcase page](https://opensourcestudios.github.io/), where you can turn over a case, play the arcade and read a comic.
+Have a look at the [showcase page](https://opensourcestudios.github.io/marquee/), where you can turn over a case, play the arcade and read a comic.
 
 ## A look around
 
