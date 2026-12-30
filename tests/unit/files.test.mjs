@@ -4,3 +4,7 @@ test('episodes are read from file names', () => { const e = P.parseEpisode('Show
 test('picture quality is recognised', () => { const q = P.quality('Movie.2019.2160p.HDR.mkv'); ok.equal(q.res, '4K'); ok.equal(q.hdr, 'HDR'); });
 test('two-disc films are joined up', () => ok.equal(P.discPart('Film CD2'), 2));
 test('names are compared without capitals or punctuation', () => ok.equal(P.norm('The Lord of the Rings!'), 'the lord of the rings'));
+test('folders typed by hand with either kind of slash are understood', async () => {
+  const fs = await import('node:fs'), os = await import('node:os'), path = await import('node:path'), D = fs.mkdtempSync(path.join(os.tmpdir(), 'marquee-'));
+  try { fs.writeFileSync(path.join(D, 'config.json'), JSON.stringify({ roots: [D.replaceAll('\\', '/') + '/Films/'], exclude: ['Films/Private'] })); const { cfg } = createRequire(import.meta.url)('../../lib/config.js')(D); ok.deepEqual(cfg.roots, [path.join(D, 'Films')]); ok.deepEqual(cfg.exclude, [path.join('Films', 'Private')]); } finally { fs.rmSync(D, { recursive: true }); }
+});
