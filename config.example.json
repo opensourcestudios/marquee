@@ -1,0 +1,10 @@
+{
+  "roots": ["D:\\Films", "D:\\Series"],
+  "musicRoots": ["D:\\Music"],
+  "roms": "D:\\Games",
+  "books": "D:\\Comics",
+  "adverts": "",
+  "exclude": ["D:\\Films\\Private"],
+  "clipFolders": ["Home videos"],
+  "port": 4747
+}

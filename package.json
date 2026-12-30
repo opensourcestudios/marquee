@@ -1,0 +1,10 @@
+{
+  "name": "marquee",
+  "version": "1.0.0",
+  "description": "Your own films, music, games and comics in one place, with a video store you can walk around. Runs on your computer and needs no account.",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=24" },
+  "scripts": { "start": "node server.js", "test": "node tests/run.mjs unit" },
+  "homepage": "https://github.com/opensourcestudios/marquee"
+}

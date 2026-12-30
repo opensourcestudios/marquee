@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>Game booth</title><style>html,body,#game{margin:0;width:100%;height:100%;background:#000;overflow:hidden}</style><div id="game"></div>
+<script>
+// One game, run by EmulatorJS inside its own frame. The store copies the picture onto the booth's screen and passes the buttons in.
+Object.defineProperty(navigator, 'getGamepads', { value: () => [] }); // the store reads the controllers and passes the buttons in, so they are not counted twice
+const q = new URLSearchParams(location.search), id = q.get('id'), sys = q.get('sys'), g = HTMLCanvasElement.prototype.getContext;
+HTMLCanvasElement.prototype.getContext = function (t, o) { return g.call(this, t, /webgl/.test(t) ? { ...o, preserveDrawingBuffer: true } : o); }; // keeps the finished picture readable
+const F = window.fetch; window.fetch = (u, o) => new URL(u && u.url || u, location.href).origin === location.origin ? F(u, o) : Promise.resolve(new Response('', { status: 404 })); // everything it needs is stored here
+if (/^[a-z][a-z0-9]*-[0-9a-f]{10}$/.test(id)) {
+  Object.assign(window, { EJS_player: '#game', EJS_core: { nes: 'fceumm', snes: 'snes9x', gen: 'genesis_plus_gx', psx: 'pcsx_rearmed', n64: 'mupen64plus_next', gb: 'gambatte' }[sys], EJS_gameUrl: '/rom/' + id, EJS_gameName: id, EJS_gameID: 1, EJS_pathtodata: '/emu/', EJS_startOnLoaded: true, EJS_threads: false, EJS_language: 'en-US', EJS_volume: +(q.get('vol') || 0.5), EJS_AdUrl: '', EJS_Buttons: {}, EJS_defaultOptions: { shader: 'disabled', webgl2Enabled: 'enabled' }, ...(sys === 'psx' ? { EJS_biosUrl: '/rom/bios/scph1001.bin' } : {}), EJS_CacheLimit: 0, EJS_onGameStart: () => { window.running = true; } });
+  const s = document.createElement('script'); s.src = '/emu/loader.js'; document.body.append(s);
+}
+</script>

@@ -1,0 +1,16 @@
+import test from 'node:test'; import ok from 'node:assert/strict';
+import { encode, decode, levels, size, round, solid, soft } from '../../public/store/dxt.js'; import { crop, hsl, hue } from '../../public/store/paint.js';
+const picture = (w, h, f) => { const d = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) d.set(f(x, y), (y * w + x) * 4); return d; };
+const error = (a, b, n = 3) => { let e = 0, c = 0; for (let i = 0; i < a.length; i += 4) for (let k = 0; k < n; k++) { e += (a[i + k] - b[i + k]) ** 2; c++; } return Math.sqrt(e / c); };
+test('packed pictures are an eighth of the size', () => { ok.equal(size(128, 192), 128 * 192 * 4 / 8); ok.equal(size(128, 192, true), 128 * 192 * 4 / 4); ok.equal(size(5, 5), 32); });
+test('a smooth picture survives packing', () => { const p = picture(64, 64, (x, y) => [x * 4, y * 4, 128, 255]); ok.ok(error(p, decode(encode(p, 64, 64), 64, 64)) < 6); });
+test('plain colours come back almost exactly', () => { for (const c of [[0, 0, 0], [255, 255, 255], [200, 30, 40]]) { const p = picture(16, 16, () => [...c, 255]); ok.ok(error(p, decode(encode(p, 16, 16), 16, 16)) < 5, c.join()); } });
+test('hard edges, such as lettering, stay sharp', () => { const p = picture(32, 32, x => x % 4 < 2 ? [255, 255, 255, 255] : [0, 0, 0, 255]); ok.ok(error(p, decode(encode(p, 32, 32), 32, 32)) < 12); });
+test('see-through parts are kept', () => { const p = picture(32, 32, (x, y) => [100, 150, 200, Math.min(255, x * 8 + y)]), q = decode(encode(p, 32, 32, true), 32, 32, true); let worst = 0; for (let i = 3; i < p.length; i += 4) worst = Math.max(worst, Math.abs(p[i] - q[i])); ok.ok(worst < 10, 'worst ' + worst); });
+test('sizes that do not divide by four are safe', () => { const p = picture(10, 6, () => [90, 90, 90, 255]), e = encode(p, 10, 6); ok.equal(e.length, size(10, 6)); ok.ok(error(p, decode(e, 10, 6)) < 6); });
+test('every smaller copy lands on whole blocks', () => { for (const [w, h] of [[128, 192], [256, 384], [256, 320], [384, 256], [1024, 1024]]) for (const [a, b] of levels(w, h, 5)) { ok.ok(a % 4 === 0 && b % 4 === 0, `${w}x${h} gives ${a}x${b}`); } ok.equal(levels(128, 192, 5).length, 5); });
+test('odd sizes are rounded to ones that shrink cleanly', () => { ok.equal(round(1024), 1024); ok.equal(round(1000) % 64, 0); ok.equal(round(10), 64); });
+test('the stand-in colour fills the sheet', () => { const d = decode(solid(16, 16, [120, 60, 30]), 16, 16); ok.ok(Math.abs(d[0] - 120) < 6 && Math.abs(d[1] - 60) < 6 && Math.abs(d[2] - 30) < 6); });
+test('double-page magazine scans use the front cover, the right half', () => { ok.deepEqual(crop(2000, 1300, 256, 320, 'book'), [1000, 0, 1000, 1300]); ok.deepEqual(crop(500, 750, 128, 192), [0, 0, 500, 750]); });
+test('a title always gets the same colour', () => { ok.equal(hue('Heat'), hue('Heat')); ok.deepEqual(hsl(0, 1, 0.5), [255, 0, 0]); ok.deepEqual(hsl(120, 1, 0.5), [0, 255, 0]); });
+test('soft shading is recognised, so it is never packed', () => { ok.ok(soft(picture(64, 64, x => [x, x, x, 255]), 64, 64) > 0.8); ok.ok(soft(picture(64, 64, () => [9, 9, 9, 255]), 64, 64) < 0.1); ok.ok(soft(picture(64, 64, (x, y) => (x ^ y) & 2 ? [255, 255, 255, 255] : [0, 0, 0, 255]), 64, 64) < 0.1); });

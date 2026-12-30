@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up Marquee</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+<style>
+main{max-width:760px;margin:0 auto;padding:56px 24px 90px}main h1{font-size:40px;margin:26px 0 10px}main>p{color:var(--dim);max-width:62ch}
+.set{padding:22px 0;border-top:1px solid var(--line)}.set:first-of-type{margin-top:30px}.set h2{font-size:21px;margin-bottom:3px}.set p{color:var(--dim);margin-bottom:12px}
+.dir{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:9px 13px;margin-bottom:8px;overflow-wrap:anywhere}.dir button{margin-left:auto;color:var(--dim);white-space:nowrap}.dir button:hover{color:var(--text)}
+.warn{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:0 0 10px;color:var(--text)!important}#err{color:#ff9b93;min-height:1.5em;margin:14px 0}
+#pick{width:min(620px,92vw);max-height:84vh;margin:auto;padding:24px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text)}#pick::backdrop{background:#000a}#pick h2{font-size:22px;margin-bottom:10px}
+#at{display:flex;gap:9px;margin-bottom:12px}#at input{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 11px}#dirs{height:min(46vh,400px);overflow:auto;border:1px solid var(--line);border-radius:7px;margin-bottom:16px}#dirs button{display:block;width:100%;padding:8px 13px}#dirs button:hover,#dirs button:focus-visible{background:#ffffff14}#dirs p{padding:12px;color:var(--dim)}#perr{color:#ff9b93;margin-bottom:8px}
+</style></head><body><main>
+<div class="brand">MARQUEE</div><h1 id="title">Where do you keep things?</h1>
+<p>Pick the folders you own. Leave out anything you don't have. Marquee only reads these folders; it never changes, moves or uploads a file in them.</p>
+<div id="tools"></div><div id="sets"></div>
+<section class="set" id="tmdb"><h2>Posters and film details</h2><p>These come from The Movie Database (TMDB). It is free for personal use, and each person needs their own key. Make a free account, open <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener noreferrer" style="text-decoration:underline">API settings on themoviedb.org</a>, and copy the API key here. Without a key, your films still play but have no posters or descriptions.</p>
+<div class="dir" id="haskey" hidden><span>Key saved</span><button id="nokey">Remove</button></div>
+<input class="text" id="key" type="password" autocomplete="off" spellcheck="false" placeholder="TMDB key" aria-label="TMDB key" style="width:100%">
+<p class="tmdb"><img src="/tmdb.svg" alt="TMDB" onerror="this.remove()">This product uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p></section><p id="err" role="alert"></p>
+<div class="btns"><button class="btn pri" id="go">Save and fetch details</button><a class="btn" id="back" href="/" hidden style="text-decoration:none;color:inherit">Cancel</a></div>
+<p style="margin-top:26px">To find posters, sleeves and descriptions, Marquee sends titles, artist names and song names to public databases such as TMDB, MusicBrainz and Deezer. The guide lists every one. Your files and folder names stay on this computer.</p>
+</main>
+<dialog id="pick" aria-labelledby="ph"><h2 id="ph"></h2><form id="at"><input aria-label="Folder path" spellcheck="false" autocomplete="off" placeholder="Paste a path, or choose below"><button class="btn sm">Open</button></form><p id="perr" role="alert"></p><div id="dirs"></div><div class="btns"><button class="btn sm pri" id="use">Use this folder</button><button class="btn sm" id="no">Cancel</button></div></dialog>
+<script src="/setup.js"></script></body></html>

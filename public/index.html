@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marquee</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/store/store.css"></head>
+<body>
+<header id="top"><button class="brand" data-go="home" aria-label="Marquee home">MARQUEE</button><button id="back" hidden aria-label="Back" title="Back to the previous page"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Back</span></button>
+<nav aria-label="Main"><button data-go="home">Home</button><button data-go="movies">Movies</button><button data-go="series">Series</button><button data-go="collections">Collections</button><button data-go="list">My List</button><button data-go="clips">Clips</button><button data-go="store" class="vs">Video Store</button><button data-go="mhome" class="sw">Music</button></nav>
+<div class="tools"><label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="q" type="search" placeholder="Title, actor, director" aria-label="Search your library" autocomplete="off" spellcheck="false"></label>
+<button id="shuffle" title="Pick something for me">Surprise me</button><button id="gear" aria-label="Library settings" title="Library settings"><svg viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h2m5 0h9"/><circle cx="15.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button></div></header>
+<main id="app" tabindex="-1"></main>
+<div id="pop" hidden></div>
+<dialog id="dlg"></dialog><dialog id="mini"></dialog>
+<div id="now" hidden></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="/viz.js"></script><script src="/player.js"></script><script src="/app.js"></script><script src="/music.js"></script><script>boot()</script></body></html>
