@@ -13,7 +13,7 @@ Marquee runs on your computer, in your browser. There is no account, no subscrip
 
 ## A look around
 
-<!-- VIDEO: on GitHub, edit this file and drag "Marquee demo small for GitHub.mp4" onto this line, then delete this comment. -->
+https://github.com/user-attachments/assets/ee192ba8-8cf0-44f2-a364-455f9ea9eb6a
 
 <table>
   <tr>
